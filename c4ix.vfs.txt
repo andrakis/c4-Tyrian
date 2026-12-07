@@ -5,8 +5,8 @@
 # is in the Go menu only where that is there; Tyrian (your
 # files) plays the person's own copy, which the page's
 # Uploads put in /home/tyrian or /home (tyrian --home)
-#@app-if tyrian/tyrian1.lvl Games|Tyrian|tyrian
-#@app Games|Tyrian (your files)|tyrian --home
+#@app-if tyrian/tyrian1.lvl Games/Tyrian|Tyrian 2.1|tyrian
+#@app Games/Tyrian|Your files|tyrian --home
 tyrian/:
 	tyrian.c4r: c4ix-tyrian.c4r
 	data/: hostdir(tyrian/)
