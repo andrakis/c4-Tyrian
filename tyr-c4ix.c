@@ -12,6 +12,7 @@
 #include "window.h"
 #include <stdlib.h>
 #include <string.h>
+#include <c4games.h>     // c4_gamedir: a user's saves in ~/.local/share/games (plan-nonroot NR9)
 
 // a game asks to be served sooner and longer than the rest (nice, sched.c)
 int unice(int id, int nice);            // libc4ix (c4ix_user.h)
@@ -102,7 +103,8 @@ void tyr_win_close(void) { if (!closed) { win_close(); closed = 1; } }
 // and its settings and saves beside it, as the other games keep theirs,
 // not in the directory it was started from (file.c)
 const char *tyr_base(void) { return "/usr/games/tyrian/"; }
-const char *tyr_user_dir(void) { return "/usr/games/tyrian"; }
+// (anyone but root: ~/.local/share/games/tyrian, plan-nonroot NR9)
+const char *tyr_user_dir(void) { return c4_gamedir("tyrian"); }
 // --home: the person's own copy, which c4's page Uploads put in
 // /home/tyrian or /home (file.c, findDataFiles)
 const char *tyr_home_dir(int i) { return i == 0 ? "/home/tyrian" : i == 1 ? "/home" : 0; }
